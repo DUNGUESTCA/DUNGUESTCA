@@ -1,5 +1,5 @@
 // Lịch Vạn Niên – lưu phần mềm vào máy để mở lại ngay cả khi mất mạng
-const CACHE='lvn-2.6.17f';
+const CACHE='lvn-2.6.17g';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
