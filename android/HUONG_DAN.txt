@@ -1,0 +1,43 @@
+LỊCH VẠN NIÊN – BẢN ANDROID (v2.6.18)
+
+TỪ BẢN 2.6.18: ỨNG DỤNG MỞ THẲNG BẢN WEB https://dunguestca.github.io/DUNGUESTCA/
+ - Cùng tính năng, giao diện, tài khoản với bản web; tự cập nhật mỗi khi Em đưa bản mới lên GitHub,
+   không phải cài lại APK.
+ - Mất mạng: dùng bản cài sẵn trong ứng dụng (app/src/main/assets/index.html).
+ - Ứng dụng ký bằng khóa cố định app/lvn-debug.keystore: lần đầu cài bản 2.6.18 cần GỠ bản cũ rồi cài,
+   các lần sau cài đè được. Giữ kín tệp khóa này, không đưa lên kho công khai.
+=====================================
+
+CÁCH 1 – BUILD TRÊN GITHUB (không cài gì vào máy tính)
+ 1. Đăng nhập github.com, bấm "New repository", đặt tên (vd: lich-van-nien), chọn Private, bấm Create.
+ 2. Bấm "uploading an existing file", kéo TOÀN BỘ nội dung đã giải nén của thư mục
+    LichVanNien_Android vào (kể cả thư mục .github), bấm Commit.
+    (Nếu thư mục .github bị ẩn: trên Windows bật "Hiện mục ẩn" trong File Explorer.)
+ 3. Vào thẻ "Actions" -> chờ dòng "Build APK Lich Van Nien" có dấu tích xanh (khoảng 3–5 phút).
+ 4. Bấm vào lần chạy đó, kéo xuống mục "Artifacts", tải "LichVanNien-APK" (file .zip), giải nén ra app-debug.apk.
+
+CÁCH 2 – BUILD BẰNG ANDROID STUDIO TRÊN MÁY TÍNH
+ 1. Cài Android Studio (developer.android.com/studio).
+ 2. File > Open > chọn thư mục LichVanNien_Android, chờ đồng bộ xong.
+ 3. Build > Build App Bundle(s) / APK(s) > Build APK(s).
+ 4. File APK ở: app/build/outputs/apk/debug/app-debug.apk
+
+CÀI LÊN ĐIỆN THOẠI
+ - Gửi app-debug.apk sang điện thoại (Zalo, Drive, cáp USB), mở file, cho phép
+   "Cài ứng dụng không rõ nguồn gốc" khi được hỏi, bấm Cài đặt.
+ - Google Play Protect có thể cảnh báo vì app chưa lên cửa hàng: chọn "Vẫn cài đặt".
+
+CẬP NHẬT PHIÊN BẢN MỚI
+ - Thay file app/src/main/assets/index.html bằng bản HTML mới (giữ đúng tên index.html).
+ - Tăng versionCode (vd 262 -> 263) và versionName trong app/build.gradle.
+ - Build lại; cài đè lên bản cũ, dữ liệu đăng nhập vẫn giữ.
+
+NHỮNG GÌ ĐÃ CHỈNH CHO ANDROID (file lvn-android.js, tự chèn khi mở app)
+ - Nút in / lưu PDF  -> mở hộp thoại in của Android (chọn "Lưu dưới dạng PDF").
+ - Lưu lá số JSON    -> hộp thoại chọn nơi lưu tệp.
+ - Mở lá số đã lưu   -> chọn tệp từ máy.
+ - Sao chép câu hỏi AI -> bộ nhớ tạm của điện thoại.
+ - Liên kết ChatGPT/Gemini/Claude... -> mở bằng trình duyệt.
+ - Kho Google Apps Script (đăng nhập, lưu lá số) dùng mạng như bản web.
+ Lưu ý: nút "Đăng nhập bằng Google" (nếu sau này bật) sẽ không chạy trong app,
+ vì Google chặn đăng nhập trong WebView; đăng nhập bằng email/mã vẫn dùng được.
