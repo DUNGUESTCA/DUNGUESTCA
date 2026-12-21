@@ -404,6 +404,7 @@ input,select{border-radius:8px}
 <div><label>Ngày sinh dương lịch</label><input id="tvDate" type="date"></div>
 <div><label>Giờ sinh (giờ Việt Nam)</label><input id="tvTime" type="time" value="12:00"></div>
 <div><label>Giới tính</label><select id="tvGender"><option value="M">Nam</option><option value="F">Nữ</option></select></div>
+<div><label for="tvTanHoa">Tứ Hóa can Tân</label><select id="tvTanHoa"><option value="Thiên Lương">Thiên Lương Hóa Quyền (Tân Biên, Bắc phái)</option><option value="Thái Dương">Thái Dương Hóa Quyền (phổ biến)</option></select></div>
 <div><label>Quy tắc tháng nhuận</label><select id="tvLeap"><option value="same">Giữ tháng nhuận theo tháng âm ghi nhận</option><option value="next">Xem tháng nhuận như tháng kế tiếp (tùy phái)</option></select></div>
 </div>
 <div style="margin-top:14px;display:flex;gap:12px;align-items:end;flex-wrap:wrap"><div><label>Năm xem hạn</label><input id="tvHanYear" type="number" min="1900" max="2199" value="2026" style="width:125px"></div><button class="primary" id="tvCalc">LẬP LÁ SỐ / TÍNH HẠN</button><div><label for="tvSavedPick">Lá số đã lưu</label><select id="tvSavedPick" style="min-width:260px"><option value="">— Mở lá số đã lưu —</option></select></div></div>
@@ -690,7 +691,7 @@ function napScore(a,b){const ea=elementFromNap(a),eb=elementFromNap(b);if(!ea||!
 function pairScoreLabel(s){if(s>=80)return'Rất hợp';if(s>=65)return'Khá hợp';if(s>=50)return'Trung bình';if(s>=35)return'Ít hợp';return'Xung khắc nhiều'}
 function calcPair(){if(!yearOK(+pMale.value)||!yearOK(+pFemale.value)){dashAll(['pResult','pairScore','scoreLabel','pM','pF']);$('pairAdvice').textContent=YEAR_MSG;return}const my=+pMale.value,fy=+pFemale.value,mr=ageRule(my),fr=ageRule(fy),mp=phi(my,'M'),fp=phi(fy,'F'),rel=pairResult(mp.num,fp.num);pM.textContent=mr.stem+' '+mr.branch+' · '+mp.cung;pM2.textContent=mr.napam+' · '+mp.group;pF.textContent=fr.stem+' '+fr.branch+' · '+fp.cung;pF2.textContent=fr.napam+' · '+fp.group;pResult.textContent=rel;const rows=[['Can Chi',mr.stem+' '+mr.branch,fr.stem+' '+fr.branch],['Mệnh / Nạp âm',mr.napam,fr.napam],['Can phi cung',mp.label,fp.label],['Đức Thần',mr.ducThan,fr.ducThan],['Lộc',mr.loc,fr.loc],['Thiên Mã',mr.thienMa,fr.thienMa],['Văn Tinh',mr.vanTinh,fr.vanTinh],['Lưu Hà',mr.luuHa,fr.luuHa],['Đào Hoa',mr.daoHoa,fr.daoHoa],['Hồng Loan',mr.hongLoan,fr.hongLoan],['Thiên Hỷ',mr.thienHy,fr.thienHy],['Tam Hợp',mr.tamHop,fr.tamHop],['Nhị Hợp',mr.nhiHop,fr.nhiHop],['Lục Xung',mr.lucXung,fr.lucXung]];pairCompare.innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+norm(x[1])+'</td><td>'+norm(x[2])+'</td></tr>').join('');const mc=canRelParts(mr.canRelation),fc=canRelParts(fr.canRelation);mc.forEach((v,i)=>document.getElementById('pcm'+(i+1)).textContent=v);fc.forEach((v,i)=>document.getElementById('pcf'+(i+1)).textContent=v);pMTS.innerHTML=tsHTML(mr);pFTS.innerHTML=tsHTML(fr);
 const sPhi=phiScore(rel),sChi=chiScore(mr.branch,fr.branch),sCan=Math.round((stemDirectionalScore(mr,fr.stem)+stemDirectionalScore(fr,mr.stem))/2),sNap=napScore(mr.napam,fr.napam),score=Math.round(sPhi+sChi+sCan+sNap);pairScore.textContent=score+'/100';scoreCircle.style.setProperty('--pct',(score*3.6)+'deg');document.getElementById('scoreLabel').textContent=pairScoreLabel(score);scoreBreak.innerHTML=[['Phi cung',sPhi,45],['Địa chi',sChi,25],['Thiên can',sCan,20],['Nạp âm',sNap,10]].map(x=>'<div class="barrow"><span>'+x[0]+'</span><span class="bar"><i style="width:'+(x[1]/x[2]*100)+'%"></i></span><b>'+x[1]+'</b></div>').join('');const inf=PAIR_INFO[rel]||{meaning:'Chưa có diễn giải chuẩn hóa.',advice:'Đối chiếu thêm các yếu tố khác.'};pairAdvice.innerHTML='<b>'+rel+'</b> — '+inf.meaning+'<br><b>Khuyến nghị/chế hóa:</b> '+inf.advice+'<div class="sourceNote">Điểm 0–100 là mô hình tổng hợp của prototype: Phi cung 45 + Địa chi 25 + Thiên can 20 + Nạp âm 10.</div>'}
-function calcSim(){if(!yearOK(+sYear.value)){dashAll(['sSum','sNum','sPhi','sPair']);sPhiInfo.textContent=YEAR_MSG;return}const y=+sYear.value,g=sGender.value,d=(sPhone.value.match(/\d/g)||[]).map(Number);if(!d.length){sSum.textContent='\u2013';sNum.textContent='\u2013';sPhi.textContent='\u2013';sPair.textContent='\u2013';sPhiInfo.textContent='Nh\u1eadp s\u1ed1 SIM, n\u0103m sinh v\u00e0 gi\u1edbi t\u00ednh \u0111\u1ec3 xem k\u1ebft qu\u1ea3 tham kh\u1ea3o.';return}const sum=d.reduce((a,b)=>a+b,0);let n=sum%9;if(n===0)n=9;const simPhi=phiQuyDoiSo(n,g),simCung=simPhi.split(' - ')[0],birth=phi(y,g),res=pairByCung(birth.cung,simCung);sSum.textContent=sum;sNum.textContent=n;sPhi.textContent=simPhi;sPair.textContent=res;sPhiInfo.textContent='Cung ng\u01b0\u1eddi d\u00f9ng: '+birth.cung+' ('+birth.group+') \u00b7 Cung quy \u0111\u1ed5i SIM: '+simCung+' \u00b7 Ph\u1ed1i theo B\u00e1t tr\u1ea1ch: '+res+'. L\u01b0u \u00fd: quy cung s\u1ed1 SIM l\u00e0 quy \u01b0\u1edbc tham kh\u1ea3o, kh\u00f4ng ph\u1ea3i ph\u00e9p t\u00ednh cung phi sinh ni\u00ean.'}
+function calcSim(){if(!yearOK(+sYear.value)){dashAll(['sSum','sNum','sPhi','sPair']);sPhiInfo.textContent=YEAR_MSG;return}const y=+sYear.value,g=sGender.value,d=(sPhone.value.match(/\d/g)||[]).map(Number);if(!d.length){sSum.textContent='\u2013';sNum.textContent='\u2013';sPhi.textContent='\u2013';sPair.textContent='\u2013';sPhiInfo.textContent='Nh\u1eadp s\u1ed1 SIM, n\u0103m sinh v\u00e0 gi\u1edbi t\u00ednh \u0111\u1ec3 xem k\u1ebft qu\u1ea3 tham kh\u1ea3o.';return}const sum=d.reduce((a,b)=>a+b,0);let n=sum%9;if(n===0)n=9;const simPhi=phiQuyDoiSo(n,g==='M'?'F':'M'),simCung=simPhi.split(' - ')[0],birth=phi(y,g),res=pairByCung(birth.cung,simCung);sSum.textContent=sum;sNum.textContent=n;sPhi.textContent=simPhi;sPair.textContent=res;sPhiInfo.textContent='Cung ng\u01b0\u1eddi d\u00f9ng: '+birth.cung+' ('+birth.group+') \u00b7 Cung quy \u0111\u1ed5i SIM: '+simCung+' (x\u00e9t l\u00e0 '+(g==='M'?'N\u1eef':'Nam')+')'+' \u00b7 Ph\u1ed1i theo B\u00e1t tr\u1ea1ch: '+res+'. L\u01b0u \u00fd: quy cung s\u1ed1 SIM l\u00e0 quy \u01b0\u1edbc tham kh\u1ea3o, kh\u00f4ng ph\u1ea3i ph\u00e9p t\u00ednh cung phi sinh ni\u00ean.'}
 function branchFromYear(yb){const i=BRANCHES.indexOf(yb);return BRANCHES[mod(10+i,12)]}
 function calcKimXa(){const gender=$('kGender').value,y=$('kYear').value,m=+$('kMonth').value,d=+$('kDay').value,h=$('kHour').value,y1=branchFromYear(y),yi=BRANCHES.indexOf(y1),m1=BRANCHES[mod(yi-(m-1),12)],mi=BRANCHES.indexOf(m1),d1=BRANCHES[mod(mi+(d-1),12)],di=BRANCHES.indexOf(d1),hi=BRANCHES.indexOf(h),h1=BRANCHES[mod(di-hi,12)];$('k1').textContent=y1;$('k2').textContent=m1;$('k3').textContent=d1;$('k4').textContent=h1;const male=gender==='M',pham=male?['Thìn','Tuất']:['Sửu','Mùi'],bang=male?['Sửu','Mùi']:['Thìn','Tuất'];if(pham.includes(h1)){$('kVerdict').textContent='PHẠM KIM XÀ THIẾT TỎA';$('kExplain').innerHTML='Cung giờ sinh rơi vào <b>'+h1+'</b>. Theo quy tắc trong sách, '+(male?'Nam gặp Thìn/Tuất':'Nữ gặp Sửu/Mùi')+' là phạm Kim Xà Thiết Tỏa.'}else if(bang.includes(h1)){$('kVerdict').textContent='BÀNG GIỜ';$('kExplain').innerHTML='Cung giờ sinh rơi vào <b>'+h1+'</b>. Theo quy tắc trong sách, đây là <b>bàng giờ</b> đối với '+(male?'Nam':'Nữ')+'.'}else{$('kVerdict').textContent='KHÔNG PHẠM';$('kExplain').innerHTML='Cung giờ sinh rơi vào <b>'+h1+'</b>, không thuộc nhóm phạm hoặc bàng giờ theo quy tắc Kim Xà Thiết Tỏa trong tài liệu.'}}
 
@@ -793,6 +794,43 @@ function openPairRelationNote(el){const name=(el.textContent||'').trim(),inf=PAI
 ['pResult','sPair','platePair'].forEach(id=>{const el=$(id);if(el){el.classList.add('clickable');el.addEventListener('click',()=>openPairRelationNote(el))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function setupTabs(){document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='gio'){syncLunarFromQDate();calcTimeModule()}}))}
+// V2.6.17 · Tứ Hóa can Tân: mặc định Thiên Lương Hóa Quyền (Tân Biên, Bắc phái); có thể chọn Thái Dương Hóa Quyền
+const TV_TAN_KEY='lvnTanHoaQuyen';
+function tvTanQuyen(){const el=$('tvTanHoa');return el&&el.value==='Thái Dương'?'Thái Dương':'Thiên Lương'}
+function tvTanApply(){TV_HOA['Tân'][1]=tvTanQuyen()}
+const TV_TAN_INFO={
+ 'Thiên Lương':{ban:'Quyền lực giám sát, cố vấn, chuyên môn: dùng uy tín, đạo đức, kinh nghiệm và nguyên tắc để thuyết phục, không cần áp đặt.',nghe:'Giáo dục, y dược, luật pháp, thanh tra, kiểm toán, nghiên cứu, tư vấn chiến lược; quản lý thiên về hoạch định chính sách và giám sát quy trình.',yeu:'Dễ bảo thủ, giáo điều, thích dạy bảo, hay soi xét lỗi người khác.',
+  cung:{'MỆNH':'Phong thái đĩnh đạc, chững chạc hơn tuổi, sống nguyên tắc, tôn ti rõ ràng; trong tập thể thường là người "cầm cân nảy mực", giải quyết mâu thuẫn hoặc chuyên gia được hỏi ý kiến. Nên giữ mềm mỏng, tránh khắt khe, áp đặt chuẩn mực của mình lên người khác.',
+   'QUAN LỘC':'Thuận cho công việc chuyên môn cao, thanh tra, giám sát, kiểm toán, y tế, giáo dục, pháp lý. Quyền ở đây là quyền phê duyệt, thẩm định, hoặc vị trí cố vấn cốt lõi cho lãnh đạo.',
+   'TÀI BẠCH':'Tiền bạc đến nhờ uy tín, bằng cấp, kinh nghiệm chuyên môn lâu năm hoặc công tác quản lý, giám sát tài chính; quản lý tiền chặt chẽ, thiên về an toàn, bền vững, ít đầu tư mạo hiểm.',
+   'PHU THÊ':'Người phối ngẫu thường nghiêm khắc, gia giáo, có vị thế hoặc tiếng nói lớn trong gia đình; quan hệ đề cao trách nhiệm và lễ nghĩa hơn lãng mạn.',
+   'PHỤ MẪU':'Cha mẹ thường nghiêm khắc, gia giáo, có vị thế hoặc tiếng nói lớn trong gia đình; quan hệ đề cao trách nhiệm và lễ nghĩa.'}},
+ 'Thái Dương':{ban:'Quyền lực hành pháp, lãnh đạo trực tiếp, tỏa sáng, có tính chỉ huy.',nghe:'Quản lý doanh nghiệp, chính trị, ngoại giao, truyền thông, kinh doanh quy mô lớn.',yeu:'Dễ kiêu ngạo, độc đoán, thích phô trương, ôm đồm dẫn đến vất vả.',cung:{}}
+};
+function tvTanSection(t){
+ if((typeof t.stem==='number'?STEMS[t.stem]:t.stem)!=='Tân')return '';
+ const q=tvTanQuyen(),I=TV_TAN_INFO[q],E=tvEsc;
+ const at=t.stars.findIndex((g,j)=>g.includes(q));const pal=at<0?'':TV_NAMES[mod(at-t.menh,12)];
+ const thanHere=at>=0&&at===t.than;
+ let h='<section><h3>TỨ HÓA CAN TÂN · '+E(q).toUpperCase()+' HÓA QUYỀN</h3>';
+ h+='<p>Sinh năm can Tân: Cự Môn Hóa Lộc · <b>'+E(q)+' Hóa Quyền</b> · Văn Khúc Hóa Khoa · Văn Xương Hóa Kỵ. '+(q==='Thiên Lương'?'Theo Tử Vi Đẩu Số Tân Biên và Bắc phái.':'Theo cách dùng phổ biến hiện nay.')+' Đổi cách tính ở ô "Tứ Hóa can Tân" phía trên.</p><ul>';
+ h+='<li><b>Bản chất quyền lực:</b> '+E(I.ban)+'</li><li><b>Ngành nghề phù hợp:</b> '+E(I.nghe)+'</li><li><b>Điều cần giữ mình:</b> '+E(I.yeu)+'</li>';
+ if(pal){h+='<li><b>Hóa Quyền đóng cung '+E(pal)+' ('+BRANCHES[at]+')'+(thanHere?' · cung Thân':'')+':</b> '+E((I.cung[pal]||(thanHere?I.cung['MỆNH']:''))||'Xét theo ý nghĩa cung '+pal+' cùng các sao đi kèm.')+'</li>';}
+ if(q==='Thiên Lương'){
+  h+='<li><b>Đi cùng Cự Môn Hóa Lộc:</b> lý lẽ sắc bén kết hợp uy tín, nguyên tắc và chuyên môn để thuyết phục người khác; hợp luật sư, giảng viên, tư vấn, quản lý điều hành.</li>';
+  h+='<li><b>Ràng buộc với Văn Xương Hóa Kỵ:</b> uy tín luôn đi kèm áp lực giấy tờ, quy chế, hợp đồng; cần cẩn trọng văn bản, giữ đúng nguyên tắc để giữ uy tín.</li>';
+  h+='<li><b>Giải ách:</b> Thiên Lương vốn là sao giải tai ách mạnh; đi với Hóa Quyền thì khả năng tự chủ, vượt nghịch cảnh tăng lên, biến nguy thành an nhờ tỉnh táo và kinh nghiệm.</li>';
+ }
+ h+='</ul><p class="tvl-src">Tham khảo: "Quan điểm về Hóa Quyền". Tự kiểm nghiệm: nhớ lại năm Tân Sửu 2021 hoặc Tân Mão 2011; nếu lĩnh vực của cung có Thiên Lương tăng trách nhiệm giám sát, học hành chuyên sâu, vai trò cố vấn thì ứng Thiên Lương Hóa Quyền; nếu cung có Thái Dương bùng nổ danh tiếng, thăng chức quản lý trực tiếp thì ứng Thái Dương Hóa Quyền.</p></section>';
+ return h;
+}
+(function(){
+ const _b=tvBuild;tvBuild=function(){tvTanApply();return _b.apply(this,arguments)};
+ const _l=tvLuanGiai;tvLuanGiai=function(t,y){tvTanApply();let h=_l.apply(this,arguments);const add=tvTanSection(t);if(add){const k=h.indexOf('<section>',h.indexOf('<section>')+1);h=k>0?h.slice(0,k)+add+h.slice(k):h+add}return h};
+ function init(){const el=$('tvTanHoa');if(!el||el.dataset.ready)return;el.dataset.ready=1;try{const v=localStorage.getItem(TV_TAN_KEY);if(v)el.value=v}catch(e){}tvTanApply();el.addEventListener('change',()=>{try{localStorage.setItem(TV_TAN_KEY,el.value)}catch(e){}tvTanApply();if(window.tvCurrentA)tvBuild()})}
+ document.addEventListener('DOMContentLoaded',init);if(document.readyState!=='loading')setTimeout(init,0);
+})();
+
 // V2.6.17 · Lá số: xuất PDF và lưu thông tin để lập lại
 const TVS_KEY='lvnTvSaved';
 function tvsGet(){try{return JSON.parse(localStorage.getItem(TVS_KEY)||'[]')}catch(e){return []}}
@@ -1017,7 +1055,7 @@ const TV_HOA={
 'Mậu':['Tham Lang','Thái Âm','Hữu Bật','Thiên Cơ'],
 'Kỷ':['Vũ Khúc','Tham Lang','Thiên Lương','Văn Khúc'],
 'Canh':['Thái Dương','Vũ Khúc','Thái Âm','Thiên Đồng'],
-'Tân':['Cự Môn','Thái Dương','Văn Khúc','Văn Xương'],
+'Tân':['Cự Môn','Thiên Lương','Văn Khúc','Văn Xương'],
 'Nhâm':['Thiên Lương','Tử Vi','Tả Phụ','Vũ Khúc'],
 'Quý':['Phá Quân','Cự Môn','Thái Âm','Tham Lang']
 };
@@ -1608,7 +1646,7 @@ function tvChecks(){
  ['Tham Lang','Thái Âm','Hữu Bật','Thiên Cơ'],
  ['Vũ Khúc','Tham Lang','Thiên Lương','Văn Khúc'],
  ['Thái Dương','Vũ Khúc','Thái Âm','Thiên Đồng'],
- ['Cự Môn','Thái Dương','Văn Khúc','Văn Xương'],
+ ['Cự Môn',TV_HOA['Tân'][1],'Văn Khúc','Văn Xương'],
  ['Thiên Lương','Tử Vi','Tả Phụ','Vũ Khúc'],
  ['Phá Quân','Cự Môn','Thái Âm','Tham Lang']
  ];
