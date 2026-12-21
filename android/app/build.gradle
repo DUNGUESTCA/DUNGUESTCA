@@ -8,7 +8,7 @@ android {
         applicationId 'vn.phudien.lichvannien'
         minSdk 24
         targetSdk 36
-        versionCode 280
+        versionCode 281
         versionName '2.6.19'
     }
     // Khóa ký cố định: mỗi lần GitHub tạo APK mới vẫn cài đè được lên bản cũ
