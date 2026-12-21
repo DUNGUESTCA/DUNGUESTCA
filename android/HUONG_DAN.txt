@@ -5,7 +5,8 @@ TỪ BẢN 2.6.18: ỨNG DỤNG MỞ THẲNG BẢN WEB https://dunguestca.github
    không phải cài lại APK.
  - Mất mạng: dùng bản cài sẵn trong ứng dụng (app/src/main/assets/index.html).
  - Ứng dụng ký bằng khóa cố định app/lvn-debug.keystore: lần đầu cài bản 2.6.18 cần GỠ bản cũ rồi cài,
-   các lần sau cài đè được. Giữ kín tệp khóa này, không đưa lên kho công khai.
+   các lần sau cài đè được. Tệp khóa đang để cùng mã trên kho GitHub công khai DUNGUESTCA.
+ - APK mới nhất do GitHub tự tạo: https://github.com/DUNGUESTCA/DUNGUESTCA/releases/download/apk-moi-nhat/LichVanNien.apk
 =====================================
 
 CÁCH 1 – BUILD TRÊN GITHUB (không cài gì vào máy tính)
