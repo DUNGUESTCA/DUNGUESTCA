@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Lịch Vạn Niên</string>
     <string name="widget_desc">Lịch hôm nay: âm lịch, can chi, Hoàng đạo, ngày cúng sắp tới</string>
+    <string name="widget_desc_full">Giờ phút giây, thời tiết Phú Diễn, âm lịch, can chi, ngày cúng sắp tới</string>
 </resources>
