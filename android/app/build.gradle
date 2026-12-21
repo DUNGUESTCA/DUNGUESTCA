@@ -2,13 +2,13 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'vn.phudien.lichvannien'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'vn.phudien.lichvannien'
         minSdk 24
-        targetSdk 35
-        versionCode 279
+        targetSdk 36
+        versionCode 280
         versionName '2.6.19'
     }
     // Khóa ký cố định: mỗi lần GitHub tạo APK mới vẫn cài đè được lên bản cũ
@@ -19,10 +19,23 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Khóa tải lên Google Play: lấy từ GitHub Secrets (không để trong mã)
+        release {
+            def ks = System.getenv('LVN_KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('LVN_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('LVN_KEY_ALIAS')
+                keyPassword System.getenv('LVN_KEY_PASSWORD')
+            }
+        }
     }
     buildTypes {
         debug { signingConfig signingConfigs.debug }
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (System.getenv('LVN_KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
