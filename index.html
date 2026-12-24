@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch Vạn Niên V2.6.19</title><style>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch Vạn Niên V2.6.20</title><style>
 :root{--bg:#f2e9d5;--card:#fff;--text:#2d3138;--muted:#737780;--line:#dccdae;--accent:#a82418;--accent-dark:#8c1c13;--accent2:#b8452f;--soft:#f6e0d8;--good:#14804a;--goodbg:#e9f8ef;--bad:#c62626;--badbg:#fdecec;--mid:#9a6900;--midbg:#fff5c8;--deepbg:#e4b52b;--info:#175cd3;--infobg:#eff8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:"Segoe UI",Arial,sans-serif;color:var(--text)}
 .wrap{max-width:1500px;margin:auto;padding:34px 40px 24px}.hero{height:138px;padding:30px 60px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 #8c1c1344}.brand{font-family:"Segoe UI Black","Arial Black",Impact,sans-serif;font-size:46px;font-weight:900;letter-spacing:4px;text-transform:uppercase;line-height:1}.version{font-size:18px;font-weight:500;align-self:flex-end;padding-bottom:12px;opacity:.96}
@@ -455,10 +455,14 @@ select.m-in{appearance:auto}
 .md-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
 @media(max-width:900px){.md-cols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#mApp *{transition:none!important}}
+
+/* Tử Vi: phiếu nhập 1 cột trên điện thoại cho khỏi tràn */
+.m-toolbody .tv-form{grid-template-columns:minmax(0,1fr)!important}
+.m-toolbody .tv-form>*{min-width:0}
 </style>
 </head><body><div class="wrap">
 <header class="hero"><div class="brand-wrap"><div class="lvn-title"><div class="brand">LỊCH VẠN NIÊN</div><span class="lvn-sub">VUN TRUYỀN THỐNG – DỰNG VĂN MINH</span></div></div><div class="lvn-right">
-<div class="account-bar" id="accountBar"><span class="acc-name" id="accName" hidden></span><button type="button" class="acc-btn acc-admin" id="accUser" hidden></button><button type="button" class="acc-btn" id="btnDoiMK" hidden>ĐỔI MẬT KHẨU</button><button type="button" class="acc-btn" id="btnLogin">ĐĂNG NHẬP</button><button type="button" class="acc-btn" id="btnRegister">TÀI KHOẢN MỚI</button><button type="button" class="acc-btn" id="btnLogout" hidden>ĐĂNG XUẤT</button></div><div class="lvn-meta"><span class="version">Version 2.6.19</span><i>Ngàn năm tinh hoa – Vạn ngày an lành</i></div></div></header>
+<div class="account-bar" id="accountBar"><span class="acc-name" id="accName" hidden></span><button type="button" class="acc-btn acc-admin" id="accUser" hidden></button><button type="button" class="acc-btn" id="btnDoiMK" hidden>ĐỔI MẬT KHẨU</button><button type="button" class="acc-btn" id="btnLogin">ĐĂNG NHẬP</button><button type="button" class="acc-btn" id="btnRegister">TÀI KHOẢN MỚI</button><button type="button" class="acc-btn" id="btnLogout" hidden>ĐĂNG XUẤT</button></div><div class="lvn-meta"><span class="version">Version 2.6.20</span><i>Ngàn năm tinh hoa – Vạn ngày an lành</i></div></div></header>
 <nav class="tabs"><button class="tab active" data-tab="calendar">LỊCH VẠN NIÊN</button><button type="button" class="tabs-hint" id="tabsHint">🔒 Đăng nhập để dùng thêm 9 chức năng: Tính giờ · Xem ngày tốt · Bạn hợp tuổi ai · Tuổi làm nhà · SIM · Biển số xe · Kim Xà · Kim Lâu · Tử Vi</button><button class="tab" hidden data-tab="gio">TÍNH GIỜ</button><button class="tab" hidden data-tab="xemngay">XEM NGÀY TỐT</button><button class="tab" hidden data-tab="hoptuoi">BẠN HỢP TUỔI AI</button><button class="tab" hidden data-tab="lamnha">TUỔI LÀM NHÀ</button><button class="tab" hidden data-tab="sim">XEM SỐ SIM</button><button class="tab" hidden data-tab="plate">XEM BIỂN SỐ XE</button><button class="tab" hidden data-tab="kimxa">KIM XÀ THIẾT TỎA</button><button class="tab" hidden data-tab="kimlau">KIM LÂU</button><button class="tab" hidden data-tab="tuvi">TỬ VI ĐẨU SỐ</button></nav><div class="lvn-ticker" aria-label="Lời nhắn"><span id="lvnTick"><span>Các thông tin chỉ mang tính tham khảo. Tốt không chủ quan, xấu không phiền muộn; đừng vì thế mà đánh mất niềm vui và cơ hội trong cuộc sống. Hãy lấy <b>Đức</b> làm gốc, <b>Thiện</b> làm tâm, <b>Trí</b> dẫn đường, nỗ lực kiến tạo tương lai.&emsp;✦&emsp;</span><span>Các thông tin chỉ mang tính tham khảo. Tốt không chủ quan, xấu không phiền muộn; đừng vì thế mà đánh mất niềm vui và cơ hội trong cuộc sống. Hãy lấy <b>Đức</b> làm gốc, <b>Thiện</b> làm tâm, <b>Trí</b> dẫn đường, nỗ lực kiến tạo tương lai.&emsp;✦&emsp;</span></span></div>
 
 <section id="calendar" class="panel active">
@@ -605,7 +609,7 @@ select.m-in{appearance:auto}
 <div class="card full"><div class="sectionTitle">Tra cứu sao bổ sung và nguồn phép an</div><div id="tvExtraTable" class="scroll">Lập lá số để xem bảng sao bổ sung.</div></div>
 <div class="card full"><div class="sectionTitle">Thông tin và cơ sở lập lá số</div><div id="tvDetails" class="list2"></div><details style="margin-top:12px"><summary class="sectionTitle" style="cursor:pointer">Các bước lập lá số (mở để xem)</summary><div id="tvExplanation"></div></details><p class="sourceNote">Nguồn quy tắc tham chiếu: Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), Tử Vi Chân Thuyên và Tử Vi Áo Bí. Những quy tắc khác phái hoặc chưa được đối chiếu không tự động đưa vào lá số.</p></div>
 </div></section>
-<div class="footer">Version 2.6.19 · Bản quyền thuộc Dunguestca.Pro</div>
+<div class="footer">Version 2.6.20 · Bản quyền thuộc Dunguestca.Pro</div>
 </div><div id="authModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modalbox" id="authBox"><div class="modalhead"><h3 id="authTitle"></h3><button class="close" type="button" data-close-auth aria-label="Đóng">×</button></div><div id="authBody" class="modalbody"></div></div></div><div id="modal" class="modal" onclick="if(event.target===this&&LVN_DOWN===this)closeModal()"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle"></h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody" class="modalbody"></div></div></div><script>
 /* V2.6.2 (09/12/2026) – Quên mật khẩu: gửi mã 6 số vào email để đặt mật khẩu mới.
    V2.6.1 (09/12/2026) – đăng nhập bằng Email (mã 6 số gửi vào hộp thư); gợi ý tài khoản đã dùng trên máy, bấm là điền ngay.
@@ -4044,5 +4048,105 @@ function mInit(){
  const o=window.capNhatThanhTaiKhoan;if(typeof o==='function'){window.capNhatThanhTaiKhoan=function(){o.apply(this,arguments);if(document.body.classList.contains('m-on')&&['tracuu','caidat'].includes(M.view))mGo(M.view)}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mInit,0));else setTimeout(mInit,0);
+
+/* Ô chọn ngày nhanh: gõ tay dd/mm/yyyy hoặc chọn Ngày – Tháng – Năm từ danh sách.
+   Thay cho bảng lịch của trình duyệt (phải bấm từng tháng). Ô gốc type=date vẫn giữ,
+   chỉ ẩn đi, nên mọi đoạn mã cũ đọc/ghi .value vẫn chạy như trước. */
+(function(){
+  if(window.__lvnDatePick)return;window.__lvnDatePick=1;
+  var Y0=1900,Y1=2100;
+  var css=document.createElement('style');
+  css.textContent=
+   '.ldp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;min-width:0}'+
+   '.ldp input.ldp-t{flex:1 1 100%;min-width:0;width:100%!important;box-sizing:border-box;font:inherit;font-variant-numeric:tabular-nums;letter-spacing:.5px}'+
+   '.ldp .ldp-s{display:flex;gap:6px;flex:1 1 100%;min-width:0}'+
+   '.ldp select{flex:1 1 0;min-width:0;width:auto!important;font:inherit;padding-left:6px!important;padding-right:4px!important}'+
+   '.ldp select.ldp-y{flex:1.25 1 0}'+
+   '.ldp .ldp-bad{outline:2px solid #d9534f;outline-offset:-1px}';
+  document.head.appendChild(css);
+  var vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  function pad(n){return(n<10?'0':'')+n}
+  function dim(m,y){return new Date(y,m,0).getDate()}
+  function parseIso(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?[+m[1],+m[2],+m[3]]:null}
+  function opt(sel,v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
+
+  function enhance(el){
+    if(el.__ldp||el.type!=='date')return;el.__ldp=1;
+    var w=document.createElement('div');w.className='ldp';
+    var t=document.createElement('input');t.type='text';t.className='ldp-t';t.inputMode='numeric';
+    t.placeholder='dd/mm/yyyy';t.autocomplete='off';t.maxLength=10;t.title='Gõ ngày dạng 24/12/2026 hoặc 24122026';
+    var s=document.createElement('div');s.className='ldp-s';
+    var sd=document.createElement('select'),sm=document.createElement('select'),sy=document.createElement('select');
+    sd.title='Ngày';sm.title='Tháng';sy.title='Năm';sy.className='ldp-y';
+    opt(sd,'','Ngày');opt(sm,'','Tháng');opt(sy,'','Năm');
+    for(var i=1;i<=12;i++)opt(sm,i,'Th '+i);
+    for(var y=Y1;y>=Y0;y--)opt(sy,y,y);
+    s.appendChild(sd);s.appendChild(sm);s.appendChild(sy);
+    w.appendChild(t);w.appendChild(s);
+    el.parentNode.insertBefore(w,el);
+    el.style.display='none';
+
+    function fillDays(m,y,keep){
+      var n=(m&&y)?dim(m,y):31,cur=keep||+sd.value;
+      while(sd.options.length>1)sd.remove(1);
+      for(var d=1;d<=n;d++)opt(sd,d,d);
+      if(cur)sd.value=Math.min(cur,n);
+    }
+    function show(){
+      var p=parseIso(vd.get.call(el));t.classList.remove('ldp-bad');
+      if(!p){if(document.activeElement!==t)t.value='';return}
+      if(document.activeElement!==t)t.value=pad(p[2])+'/'+pad(p[1])+'/'+p[0];
+      sy.value=p[0];sm.value=p[1];fillDays(p[1],p[0],p[2]);sd.value=p[2];
+    }
+    function commit(y,m,d){
+      var v=y+'-'+pad(m)+'-'+pad(d);if(v===vd.get.call(el)){show();return}
+      vd.set.call(el,v);show();
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    // mã cũ gán el.value=... thì ô hiển thị tự cập nhật theo
+    Object.defineProperty(el,'value',{configurable:true,
+      get:function(){return vd.get.call(el)},
+      set:function(v){vd.set.call(el,v);show()}});
+
+    function fromSelects(){
+      var y=+sy.value,m=+sm.value;fillDays(m,y);
+      var d=+sd.value;if(y&&m&&d)commit(y,m,d);
+    }
+    sd.addEventListener('change',fromSelects);sm.addEventListener('change',fromSelects);sy.addEventListener('change',fromSelects);
+
+    function tryText(final){
+      var raw=t.value.trim(),m=/^(\d{1,2})[\/.\-\s](\d{1,2})[\/.\-\s](\d{4})$/.exec(raw);
+      if(!m){var dg=raw.replace(/\D/g,'');if(dg.length===8)m=[0,dg.slice(0,2),dg.slice(2,4),dg.slice(4)]}
+      if(!m){if(final&&raw)t.classList.add('ldp-bad');if(final&&!raw)show();return}
+      var d=+m[1],mo=+m[2],y=+m[3];
+      if(mo<1||mo>12||y<Y0||y>Y1||d<1||d>dim(mo,y)){t.classList.add('ldp-bad');return}
+      t.classList.remove('ldp-bad');commit(y,mo,d);
+      if(final)t.value=pad(d)+'/'+pad(mo)+'/'+y;
+    }
+    t.addEventListener('input',function(e){
+      // tự chèn dấu / khi gõ liền số
+      if(e.inputType&&e.inputType.indexOf('delete')===0){t.classList.remove('ldp-bad');return}
+      var dg=t.value.replace(/\D/g,'');
+      var seg=t.value.split('/'),own=seg.slice(0,-1).some(function(x){return x.length!==2});
+      if(!own&&/^\d+$/.test(t.value.replace(/\//g,''))&&dg.length<=8){
+        var o=dg.slice(0,2);if(dg.length>2)o+='/'+dg.slice(2,4);if(dg.length>4)o+='/'+dg.slice(4);
+        if(dg.length===2||dg.length===4)o+='/';
+        t.value=o;
+      }
+      if(t.value.replace(/\D/g,'').length===8)tryText(false);
+    });
+    t.addEventListener('blur',function(){tryText(true)});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryText(true);t.blur()}});
+    t.addEventListener('focus',function(){try{t.select()}catch(e){}});
+    el.addEventListener('change',show);
+    show();
+  }
+  function scan(root){(root||document).querySelectorAll('input[type="date"]').forEach(enhance)}
+  scan();
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
+    if(n.nodeType!==1)return;if(n.matches&&n.matches('input[type="date"]'))enhance(n);else if(n.querySelectorAll)scan(n)})})})
+   .observe(document.documentElement,{childList:true,subtree:true});
+})();
 
 </script></body></html>
